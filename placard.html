@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grand Reflection placard</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+  /* A 5.5 x 8.5 inch placard (half a letter sheet). Managers open this from Print placard in the app. */
+  @page { size: 5.5in 8.5in; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9edf3; font-family: Helvetica, Arial, sans-serif; color: #1F3864; }
+  .bar { position: sticky; top: 0; display: flex; gap: 10px; justify-content: center; padding: 12px; background: #fff; border-bottom: 1px solid #dde3ec; }
+  .bar button { font: 600 16px Helvetica, Arial, sans-serif; padding: 10px 22px; border-radius: 9px; border: 1px solid #1F3864; background: #1F3864; color: #fff; }
+  .bar .hint { align-self: center; color: #5d6b80; font-size: 13px; }
+  .wrap { display: flex; justify-content: center; padding: 18px 0 40px; }
+  .card { flex-shrink: 0; width: 5.5in; height: 8.5in; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.15); display: flex; flex-direction: column; overflow: hidden;
+          transform-origin: top center; }
+  .top { background: #1F3864; color: #fff; height: 2.1in; display: flex; align-items: center; gap: .22in; padding: 0 .35in; }
+  .top img { height: 1.75in; width: auto; }
+  .top h1 { margin: 0; font-size: 32pt; line-height: 1.05; }
+  .top .sub { font-size: 12pt; margin-top: 6px; opacity: .9; }
+  .qr { display: flex; justify-content: center; margin-top: .35in; }
+  .qr svg, .qr img { width: 3.6in; height: 3.6in; }
+  .scan { text-align: center; font-weight: 700; font-size: 16pt; margin-top: .3in; }
+  .for { text-align: center; color: #3d4a5e; font-size: 12.5pt; margin-top: 4px; }
+  .tip { text-align: center; color: #3d4a5e; font-style: italic; font-size: 12pt; margin: .25in .4in 0; }
+  .url { margin-top: auto; text-align: center; color: #7a8699; font-size: 9pt; padding-bottom: .35in; }
+  @media print { body { background: #fff; } .bar { display: none; } .wrap { padding: 0; } .card { box-shadow: none; transform: none !important; } }
+</style>
+</head>
+<body>
+<div class="bar"><button onclick="window.print()">Print</button><span class="hint">Half-letter size. Laminate it for the boat.</span></div>
+<div class="wrap"><div class="card" id="card">
+  <div class="top"><img src="/logo.png" alt=""><div><h1 id="title"></h1><div class="sub">Grand Reflection · How to</div></div></div>
+  <div class="qr" id="qr"></div>
+  <div class="scan">Scan with your phone camera</div>
+  <div class="for">for the steps and video</div>
+  <div class="tip" id="tip"></div>
+  <div class="url" id="url"></div>
+</div></div>
+<script src="/qrcode.js"></script>
+<script>
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('h') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40).toLowerCase();
+  var link = 'https://grandreflectionlp.com/?h=' + id;
+  document.getElementById('title').textContent = (q.get('t') || id || 'How to').slice(0, 40);
+  document.getElementById('tip').textContent = (q.get('tip') || '').slice(0, 120);
+  document.getElementById('url').textContent = 'grandreflectionlp.com/?h=' + id;
+  var t = document.getElementById('title'); if (t.textContent.length > 14) t.style.fontSize = '24pt';
+  var qr = qrcode(0, 'M'); qr.addData(link); qr.make();
+  document.getElementById('qr').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+  // Fit the placard to a phone screen (printing always uses full size).
+  function fit() { var c = document.getElementById('card'), s = Math.min(1, (window.innerWidth - 20) / c.offsetWidth); c.style.transform = 'scale(' + s + ')';
+    c.parentNode.style.height = (c.offsetHeight * s + 40) + 'px'; }
+  window.addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
