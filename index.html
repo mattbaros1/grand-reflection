@@ -23,10 +23,17 @@
   var k = (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
   if (k) {
     var f = document.createElement('iframe');
-    f.src = APP + '?k=' + encodeURIComponent(k);
+    f.src = APP + '?k=' + encodeURIComponent(k) + '&t=' + Date.now(); // t: always load the newest version
     f.title = 'Grand Reflection';
     f.allow = 'camera; clipboard-write';
     document.body.appendChild(f);
+    // The app's refresh button asks this page to reload, so a newly deployed version loads too.
+    // (The app runs in a Google frame that isn't allowed to reload this page itself.)
+    window.addEventListener('message', function (e) {
+      var host = '';
+      try { host = new URL(e.origin).hostname; } catch (err) {}
+      if (e.data === 'gr-reload' && /(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(host)) location.reload();
+    });
   } else {
     document.body.innerHTML = '<div class="msg"><h1>Grand Reflection</h1><p>This link is missing your personal code. Use the link the managers sent you, or email grandreflectionlp@gmail.com.</p></div>';
   }
