@@ -50,9 +50,9 @@
       setTimeout(function () { splash.style.display = 'none'; }, 800);
     }, Math.max(0, 1500 - (Date.now() - shownAt)));
   }
-  if (k) {
+  if (k || h) { // a placard QR code (h) opens its How To topic even without a personal code
     var f = document.createElement('iframe');
-    f.src = APP + '?k=' + encodeURIComponent(k) + (h ? '&h=' + h : '') + '&t=' + Date.now(); // t: always load the newest version
+    f.src = APP + '?k=' + encodeURIComponent(k) + (h ? '&h=' + h : '') + '&t=' + Date.now(); // k may be empty for a placard // t: always load the newest version
     f.title = 'Grand Reflection';
     f.allow = 'camera; clipboard-write';
     document.body.appendChild(f);
@@ -69,7 +69,7 @@
     setTimeout(hideSplash, 15000); // never leave the opening screen up if the app is slow or fails
   } else {
     splash.style.display = 'none';
-    document.body.innerHTML = '<div class="msg"><img src="/logo.png" alt=""><h1>Grand Reflection</h1><p>' + (h ? 'To use the QR codes on the boat, first open the personal link the managers sent you on this phone. After that, the QR codes open the app.' : 'This link is missing your personal code. Use the link the managers sent you, or email grandreflectionlp@gmail.com.') + '</p></div>';
+    document.body.innerHTML = '<div class="msg"><img src="/logo.png" alt=""><h1>Grand Reflection</h1><p>This link is missing your personal code. Use the link the managers sent you, or email grandreflectionlp@gmail.com.</p></div>';
   }
 </script>
 </body>
