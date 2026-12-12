@@ -13,6 +13,7 @@
   .bar { position: sticky; top: 0; display: flex; gap: 10px; justify-content: center; padding: 12px; background: #fff; border-bottom: 1px solid #dde3ec; }
   .bar button { font: 600 16px Helvetica, Arial, sans-serif; padding: 10px 22px; border-radius: 9px; border: 1px solid #1F3864; background: #1F3864; color: #fff; }
   .bar .sec { background: #fff; color: #1F3864; }
+  .bar button { padding: 10px 16px; }
   .hint2 { text-align: center; color: #5d6b80; font-size: 13px; padding: 10px 16px 0; }
   .wrap { display: flex; justify-content: center; padding: 18px 0 40px; }
   .card { flex-shrink: 0; width: 5.5in; height: 8.5in; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.15); display: flex; flex-direction: column; overflow: hidden;
@@ -31,8 +32,8 @@
 </style>
 </head>
 <body>
-<div class="bar"><button onclick="window.print()">Print</button><button class="sec" onclick="goBack()">Back to the app</button></div>
-<div class="hint2">Half-letter size (5.5 x 8.5 in). Laminate it for the boat. If Print doesn't open, use your browser's Share button, then Print.</div>
+<div class="bar"><button onclick="printIt()">Print</button><button class="sec" onclick="saveImage()">Save image</button><button class="sec" onclick="goBack()">Back</button></div>
+<div class="hint2" id="hint">Half-letter size (5.5 x 8.5 in). Laminate it for the boat.</div>
 <div class="wrap"><div class="card" id="card">
   <div class="top"><img src="/logo.png" alt=""><div><h1 id="title"></h1><div class="sub">Grand Reflection · How to</div></div></div>
   <div class="qr" id="qr"></div>
@@ -57,6 +58,45 @@
     c.parentNode.style.height = (c.offsetHeight * s + 40) + 'px'; }
   window.addEventListener('resize', fit); fit();
   function goBack() { if (history.length > 1) history.back(); else location.href = '/'; }
+
+  // On an iPhone home-screen app (and some in-app browsers) the browser's own Print does nothing, so the
+  // placard is drawn as a picture and handed to the phone's share sheet, which has Print, Save Image and AirDrop.
+  var standalone = navigator.standalone === true || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (standalone || ios) document.getElementById('hint').textContent = 'Print opens your phone’s share sheet: choose Print, or Save Image to print later. Laminate it for the boat.';
+  function printIt() { if (standalone || ios) shareImage(); else window.print(); }
+  function saveImage() { shareImage(); }
+  // The picture is made ahead of time, because phones only open the share sheet straight from a tap.
+  var FILE = null, LOGO = new Image();
+  LOGO.onload = LOGO.onerror = function () { drawPlacard().toBlob(function (b) { FILE = new File([b], fileName(), { type: 'image/png' }); }, 'image/png'); };
+  LOGO.src = '/logo.png';
+  function fileName() { return 'Placard - ' + document.getElementById('title').textContent.replace(/[^\w -]/g, '') + '.png'; }
+  function drawPlacard() {
+    var D = 200, W = 5.5 * D, H = 8.5 * D, c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d'), navy = '#1F3864', title = document.getElementById('title').textContent, tip = document.getElementById('tip').textContent;
+    g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+    g.fillStyle = navy; g.fillRect(0, 0, W, 2.1 * D);
+    if (LOGO.complete && LOGO.naturalWidth) { var lh = 1.75 * D, lw = lh * LOGO.naturalWidth / LOGO.naturalHeight; g.drawImage(LOGO, 0.35 * D, (2.1 * D - lh) / 2, lw, lh); }
+    var tx = 0.35 * D + 1.45 * D + 0.22 * D, fs = (title.length > 14 ? 24 : 32) / 72 * D;
+    g.fillStyle = '#fff'; g.font = 'bold ' + fs + 'px Helvetica, Arial, sans-serif'; g.textBaseline = 'alphabetic';
+    while (g.measureText(title).width > W - tx - 0.3 * D && fs > 20) { fs -= 4; g.font = 'bold ' + fs + 'px Helvetica, Arial, sans-serif'; }
+    g.fillText(title, tx, 1.05 * D + fs * 0.3);
+    g.font = (12 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText('Grand Reflection · How to', tx, 1.05 * D + fs * 0.3 + 0.38 * D);
+    var n = qr.getModuleCount(), qs = 3.6 * D, cell = qs / (n + 4), x0 = (W - qs) / 2, y0 = 2.45 * D;
+    g.fillStyle = '#000';
+    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (qr.isDark(r, k)) g.fillRect(Math.floor(x0 + (k + 2) * cell), Math.floor(y0 + (r + 2) * cell), Math.ceil(cell), Math.ceil(cell));
+    g.textAlign = 'center'; var y = y0 + qs + 0.45 * D;
+    g.fillStyle = navy; g.font = 'bold ' + (16 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText('Scan with your phone camera', W / 2, y);
+    g.fillStyle = '#3d4a5e'; g.font = (12.5 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText('for the steps and video', W / 2, y + 0.3 * D);
+    if (tip) { g.font = 'italic ' + (12 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText(tip, W / 2, y + 0.75 * D, W - 0.8 * D); }
+    g.fillStyle = '#7a8699'; g.font = (9 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText('grandreflectionlp.com/?h=' + id, W / 2, H - 0.35 * D);
+    return c;
+  }
+  function shareImage() {
+    if (!FILE) { alert('The placard picture is still being made. Try again in a second.'); return; }
+    if (navigator.canShare && navigator.canShare({ files: [FILE] })) { navigator.share({ files: [FILE] }).catch(function () {}); return; }
+    var a = document.createElement('a'); a.href = URL.createObjectURL(FILE); a.download = FILE.name; document.body.appendChild(a); a.click(); a.remove();
+  }
 </script>
 </body>
 </html>
