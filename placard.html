@@ -28,7 +28,7 @@
   .for { text-align: center; color: #3d4a5e; font-size: 12.5pt; margin-top: 4px; }
   .tip { text-align: center; color: #3d4a5e; font-style: italic; font-size: 12pt; margin: .25in .4in 0; }
   .url { margin-top: auto; text-align: center; color: #7a8699; font-size: 9pt; padding-bottom: .35in; }
-  @media print { body { background: #fff; } .bar, .hint2 { display: none; } .wrap { padding: 0; } .card { box-shadow: none; transform: none !important; } }
+  @media print { body { background: #fff; } .bar, .hint2 { display: none; } .card { outline: 1px solid #8a94a6; outline-offset: -1px; } .wrap { padding: 0; } .card { box-shadow: none; transform: none !important; } }
 </style>
 </head>
 <body>
@@ -90,6 +90,7 @@
     g.fillStyle = '#3d4a5e'; g.font = (12.5 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText('for the steps and video', W / 2, y + 0.3 * D);
     if (tip) { g.font = 'italic ' + (12 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText(tip, W / 2, y + 0.75 * D, W - 0.8 * D); }
     g.fillStyle = '#7a8699'; g.font = (9 / 72 * D) + 'px Helvetica, Arial, sans-serif'; g.fillText('grandreflectionlp.com/?h=' + id, W / 2, H - 0.35 * D);
+    g.strokeStyle = '#8a94a6'; g.lineWidth = 3; g.strokeRect(1.5, 1.5, W - 3, H - 3); // cut line around the placard
     return c;
   }
   function shareImage() {
