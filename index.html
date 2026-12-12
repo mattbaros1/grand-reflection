@@ -36,7 +36,11 @@
   // The Grand Reflection app runs on Google Apps Script. This page shows it full screen,
   // without Google's banner, and passes along the personal code from the link (?k=...).
   var APP = 'https://script.google.com/macros/s/AKfycbyvyKhMlkwNL4DgERIANEzPdhoht029iAhqx-Aco7fHhzgTODgsOJQ7VRvHqt5oobh_/exec';
-  var k = (new URLSearchParams(location.search).get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+  var qs = new URLSearchParams(location.search);
+  var k = (qs.get('k') || '').replace(/[^a-z0-9]/gi, '').slice(0, 40);
+  var h = (qs.get('h') || '').replace(/[^a-z0-9-]/gi, '').slice(0, 40); // How To topic, from a placard QR code
+  // Remember the personal code on this phone, so a placard QR code (which has no code in it) opens the app.
+  try { if (k) localStorage.setItem('gr-k', k); else k = localStorage.getItem('gr-k') || ''; } catch (err) {}
   var splash = document.getElementById('splash'), shownAt = Date.now(), done = false;
   // Hide the opening screen once the app says it's ready (shown at least 1.5 seconds so the zoom plays).
   function hideSplash() {
@@ -48,7 +52,7 @@
   }
   if (k) {
     var f = document.createElement('iframe');
-    f.src = APP + '?k=' + encodeURIComponent(k) + '&t=' + Date.now(); // t: always load the newest version
+    f.src = APP + '?k=' + encodeURIComponent(k) + (h ? '&h=' + h : '') + '&t=' + Date.now(); // t: always load the newest version
     f.title = 'Grand Reflection';
     f.allow = 'camera; clipboard-write';
     document.body.appendChild(f);
@@ -65,7 +69,7 @@
     setTimeout(hideSplash, 15000); // never leave the opening screen up if the app is slow or fails
   } else {
     splash.style.display = 'none';
-    document.body.innerHTML = '<div class="msg"><img src="/logo.png" alt=""><h1>Grand Reflection</h1><p>This link is missing your personal code. Use the link the managers sent you, or email grandreflectionlp@gmail.com.</p></div>';
+    document.body.innerHTML = '<div class="msg"><img src="/logo.png" alt=""><h1>Grand Reflection</h1><p>' + (h ? 'To use the QR codes on the boat, first open the personal link the managers sent you on this phone. After that, the QR codes open the app.' : 'This link is missing your personal code. Use the link the managers sent you, or email grandreflectionlp@gmail.com.') + '</p></div>';
   }
 </script>
 </body>
