@@ -12,7 +12,8 @@
   body { margin: 0; background: #e9edf3; font-family: Helvetica, Arial, sans-serif; color: #1F3864; }
   .bar { position: sticky; top: 0; display: flex; gap: 10px; justify-content: center; padding: 12px; background: #fff; border-bottom: 1px solid #dde3ec; }
   .bar button { font: 600 16px Helvetica, Arial, sans-serif; padding: 10px 22px; border-radius: 9px; border: 1px solid #1F3864; background: #1F3864; color: #fff; }
-  .bar .hint { align-self: center; color: #5d6b80; font-size: 13px; }
+  .bar .sec { background: #fff; color: #1F3864; }
+  .hint2 { text-align: center; color: #5d6b80; font-size: 13px; padding: 10px 16px 0; }
   .wrap { display: flex; justify-content: center; padding: 18px 0 40px; }
   .card { flex-shrink: 0; width: 5.5in; height: 8.5in; background: #fff; box-shadow: 0 4px 18px rgba(0,0,0,.15); display: flex; flex-direction: column; overflow: hidden;
           transform-origin: top center; }
@@ -26,11 +27,12 @@
   .for { text-align: center; color: #3d4a5e; font-size: 12.5pt; margin-top: 4px; }
   .tip { text-align: center; color: #3d4a5e; font-style: italic; font-size: 12pt; margin: .25in .4in 0; }
   .url { margin-top: auto; text-align: center; color: #7a8699; font-size: 9pt; padding-bottom: .35in; }
-  @media print { body { background: #fff; } .bar { display: none; } .wrap { padding: 0; } .card { box-shadow: none; transform: none !important; } }
+  @media print { body { background: #fff; } .bar, .hint2 { display: none; } .wrap { padding: 0; } .card { box-shadow: none; transform: none !important; } }
 </style>
 </head>
 <body>
-<div class="bar"><button onclick="window.print()">Print</button><span class="hint">Half-letter size. Laminate it for the boat.</span></div>
+<div class="bar"><button onclick="window.print()">Print</button><button class="sec" onclick="goBack()">Back to the app</button></div>
+<div class="hint2">Half-letter size (5.5 x 8.5 in). Laminate it for the boat. If Print doesn't open, use your browser's Share button, then Print.</div>
 <div class="wrap"><div class="card" id="card">
   <div class="top"><img src="/logo.png" alt=""><div><h1 id="title"></h1><div class="sub">Grand Reflection · How to</div></div></div>
   <div class="qr" id="qr"></div>
@@ -54,6 +56,7 @@
   function fit() { var c = document.getElementById('card'), s = Math.min(1, (window.innerWidth - 20) / c.offsetWidth); c.style.transform = 'scale(' + s + ')';
     c.parentNode.style.height = (c.offsetHeight * s + 40) + 'px'; }
   window.addEventListener('resize', fit); fit();
+  function goBack() { if (history.length > 1) history.back(); else location.href = '/'; }
 </script>
 </body>
 </html>

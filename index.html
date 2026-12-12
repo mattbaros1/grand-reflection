@@ -64,6 +64,9 @@
       try { host = new URL(e.origin).hostname; } catch (err) {}
       if (!/(^|\.)googleusercontent\.com$|(^|\.)google\.com$/.test(host)) return;
       if (e.data === 'gr-reload') location.reload();
+      // Print placard: open the placard here, as a normal page. Opened from inside the app's Google frame,
+      // phones can block its Print button.
+      if (e.data && e.data.type === 'gr-open' && /^https:\/\/grandreflectionlp\.com\/placard\.html\?/.test(String(e.data.url))) location.href = e.data.url;
       if (e.data === 'gr-ready') hideSplash();
     });
     setTimeout(hideSplash, 15000); // never leave the opening screen up if the app is slow or fails
