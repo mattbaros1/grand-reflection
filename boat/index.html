@@ -30,12 +30,12 @@ a{color:var(--rock)}:focus-visible{outline:3px solid #e7743a;outline-offset:3px}
 
 <style>
 .draft{background:#e7743a;color:#2b1f1d;text-align:center;font-weight:600;font-size:15px;padding:7px 16px}
-nav{background:#2b1f1d;color:#fff;display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px)}
+nav{background:#2b1f1d;color:#fff;display:flex;gap:6px 22px;align-items:center;flex-wrap:wrap;padding:10px max(5vw,16px,50vw - 620px)}
 nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}nav a:hover{text-decoration:underline}
 nav .home{font:600 21px Oswald,sans-serif;margin-right:auto}nav .in2{border:1px solid #fff;border-radius:6px;padding:0 14px}
 .hero{position:relative;height:clamp(400px,62vh,640px);background:#23607d url(boat-photos/hero.jpg) 62% 60%/cover;display:flex;align-items:flex-end}
 .hero::before{content:"";position:absolute;inset:64% 0 0;background:linear-gradient(transparent,#1c1312d9)}
-.hero .in{position:relative;width:100%;padding:0 max(5vw,16px) 30px;max-width:none;margin:0;display:flex;gap:24px;align-items:flex-end;color:#fff}
+.hero .in{position:relative;width:100%;padding:0 max(5vw,16px,50vw - 620px) 30px;max-width:none;margin:0;display:flex;gap:24px;align-items:flex-end;color:#fff}
 .hero img{width:clamp(84px,11vw,140px);flex:none}.hero h1{font-size:clamp(34px,6vw,52px)}.hero p{margin:8px 0 0;font-size:19px}
 @media(max-width:700px){.hero{height:auto;padding-top:64vw;background:#2b1f1d url(boat-photos/hero.jpg) 100% 0/auto 64vw no-repeat}.hero::before{display:none}.hero .in{padding-block:18px;gap:16px;align-items:center}.hero p{font-size:17px}}
 </style>
@@ -44,7 +44,7 @@ nav .home{font:600 21px Oswald,sans-serif;margin-right:auto}nav .in2{border:1px 
 <header class="hero" id="top"><div class="in"><img src="boat-photos/logo.png" alt="Grand Reflection houseboat owners badge, established 2001"><div><h1>Grand Reflection</h1><p>2001 Stardust houseboat, 73 x 16 feet, at Antelope Point Marina on Lake Powell</p></div></div></header>
 
 <style>
-.facts{background:var(--lake);color:#fff}.facts dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:0}
+.facts{background:var(--lake);color:#fff}.facts dl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin:0 auto}
 .facts dt{font-size:15px;color:#dcebf2}.facts dd{margin:0;font:600 34px/1.1 Oswald,sans-serif}.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:4px}
 .facts .tbc{align-self:flex-start;order:-1}
 @media(max-width:860px){.facts dl{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:460px){.facts dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
